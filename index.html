@@ -143,13 +143,26 @@
       font-size: 0.97rem;
     }
 
-    .body-copy code {
+    main code {
       font-family: inherit;
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.24);
       border-radius: 3px;
       background: rgba(255, 255, 255, 0.06);
       padding: 0.06em 0.35em;
+    }
+
+    .essay p {
+      margin: 0.95rem 0 0;
+      line-height: 1.88;
+      color: #dddddd;
+      font-size: 0.95rem;
+    }
+
+    .essay .final-lines {
+      color: #f0f0f0;
+      font-weight: 600;
+      letter-spacing: 0.03em;
     }
 
     .section {
@@ -349,64 +362,50 @@
         </p>
       </div>
 
-      <section class="section" aria-label="纪念片段">
-        <h2>Memories We Keep</h2>
-        <ul class="memory-list">
-          <li>
-            <strong>第一次把工具链完整跑通</strong>
-            从一串红色报错，到最后一个绿色通过，我们学会了和复杂系统打交道。
-          </li>
-          <li>
-            <strong>第一次在 Review 里被“拷打”</strong>
-            不是否定，而是把工程标准刻进肌肉记忆的开始。
-          </li>
-          <li>
-            <strong>第一次在社区里被看见</strong>
-            一个小小 commit 被合并，等于你在开源世界留下了可追溯的坐标。
-          </li>
-          <li>
-            <strong>那些深夜并肩的时刻</strong>
-            终端窗口、讨论串、临时补丁和凌晨的空气，一起构成了青春的纹理。
-          </li>
-        </ul>
-      </section>
-
-      <section class="section" aria-label="共同时间线">
-        <h2>Shared Timeline</h2>
-        <div class="timeline">
-          <article class="timeline-item">
-            <span class="stamp">DAY 01</span>
-            面对陌生名词和陌生代码，我们从“看不懂”开始向前。
-          </article>
-          <article class="timeline-item">
-            <span class="stamp">WEEK 03</span>
-            开始理解编译流程、调试路径、版本协作和工程边界。
-          </article>
-          <article class="timeline-item">
-            <span class="stamp">MONTH 02</span>
-            第一次独立修掉真实问题，开始拥有“我能把事情做成”的底气。
-          </article>
-          <article class="timeline-item">
-            <span class="stamp">LATER</span>
-            人散在不同城市和团队，但方法论与精神仍在继续传播。
-          </article>
-        </div>
-      </section>
-
-      <section class="section" aria-label="纪念留言">
-        <h2>For The Builders</h2>
-        <blockquote class="quote-block">
-          我们纪念的不是一个组织名称，而是那段共同成长的密度。<br>
-          当年在 PLCT 学到的严谨、协作和开源精神，会继续活在我们今天写下的每一行代码里。
-        </blockquote>
-        <p class="closing">
-          如果你也曾在这里实习、学习或并肩作战，这一页就是给你的。<br>
-          不用回到过去，只要继续构建，记忆就不会消失。
+      <section class="section essay" aria-label="致青春正文">
+        <h2>致青春</h2>
+        <p>
+          我们总以为青春是很远的词，<br>
+          后来才明白，青春可能只是一个终端窗口，<br>
+          一条还没修掉的报错，<br>
+          和一群愿意陪你把问题看到底的人。
+        </p>
+        <p>
+          在 PLCT 的日子里，很多事情都来得很快。<br>
+          白天还在听不懂缩写，晚上就已经在追第一个 crash。<br>
+          第一次把工具链跑通，第一次被 code review 追着问为什么，<br>
+          第一次看见自己的提交进入主线，<br>
+          那些时刻都很小，却一件件把我们推向了更远的地方。
+        </p>
+        <p>
+          我们在那里学会的，不只是某一门技术。<br>
+          我们学会了怎么面对复杂，怎么和别人一起解决问题，<br>
+          怎么在不确定里保持耐心，<br>
+          怎么把“我觉得”变成“我验证过”。<br>
+          这些看不见的东西，后来成了每个人身上的底色。
+        </p>
+        <p>
+          实验室会散，团队会变，仓库会迁移。<br>
+          但真正留下来的，是人的能力，是彼此影响过的痕迹，<br>
+          是那些深夜里一起盯着日志、一起等测试通过的默契。<br>
+          我们曾经并肩，这件事本身，就已经足够珍贵。
+        </p>
+        <p>
+          所以 <code>plct.rip</code> 不是句号。<br>
+          它更像一个坐标：<br>
+          提醒我们从哪里出发，也提醒我们还在路上。<br>
+          如果后来有人问起那段岁月，<br>
+          我们可以很平静地说一句：
+        </p>
+        <p class="final-lines">
+          我们来过。<br>
+          我们做过。<br>
+          我们还会继续做下去。
         </p>
       </section>
 
       <div class="actions">
-        <a class="cta" href="./plctlab.github.io/" rel="noopener">VIEW LOCAL CLONE</a>
+        <a class="cta" href="https://plctlab.org" rel="noopener">plctlab.org</a>
       </div>
 
       <a class="ghost-link" href="./plctlab.github.io/" rel="noopener">source: https://github.com/plctlab/plctlab.github.io</a>
@@ -419,7 +418,7 @@
   </div>
 
   <script>
-    (function () {
+    (async function () {
       const canvas = document.getElementById("bg-canvas");
       const mainPanel = document.querySelector("main");
       const yearNode = document.getElementById("year");
@@ -428,22 +427,13 @@
       }
 
       const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const gl = canvas.getContext("webgl", { antialias: true, alpha: false });
-
-      function paintStaticBackground() {
-        if (!gl) {
-          return;
-        }
-
-        gl.viewport(0, 0, canvas.width, canvas.height);
-        gl.clearColor(0.066, 0.066, 0.066, 1.0);
-        gl.clear(gl.COLOR_BUFFER_BIT);
-      }
 
       function resizeCanvas2D(ctx) {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         canvas.width = Math.floor(window.innerWidth * dpr);
         canvas.height = Math.floor(window.innerHeight * dpr);
+        canvas.style.width = `${window.innerWidth}px`;
+        canvas.style.height = `${window.innerHeight}px`;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
 
@@ -495,155 +485,6 @@
         draw(performance.now());
       }
 
-      if (!gl) {
-        run2DFallback();
-        return;
-      }
-
-      function resizeWebGL() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.floor(window.innerWidth * dpr);
-        canvas.height = Math.floor(window.innerHeight * dpr);
-        canvas.style.width = `${window.innerWidth}px`;
-        canvas.style.height = `${window.innerHeight}px`;
-        gl.viewport(0, 0, canvas.width, canvas.height);
-      }
-
-      const vertexSource = `
-        attribute vec2 aData;
-        uniform float uTime;
-        uniform float uCount;
-        uniform float uLayers;
-        uniform vec2 uMouse;
-        uniform float uPulse;
-        varying float vLayer;
-        varying float vPulse;
-
-        void main() {
-          float idx = aData.x;
-          float layer = aData.y;
-
-          float x = -1.0 + 2.0 * idx / (uCount - 1.0);
-          float layerRatio = uLayers > 1.0 ? layer / (uLayers - 1.0) : 0.0;
-
-          float base = -0.3 + layerRatio * 0.55;
-          float waveA = sin(idx * 0.045 + uTime * (0.38 + layer * 0.05)) * 0.085;
-          float waveB = cos(idx * 0.022 - uTime * (0.52 - layer * 0.03)) * 0.05;
-          float y = base + waveA + waveB;
-
-          float distToMouse = distance(vec2(x, y), uMouse);
-          float pulse = exp(-distToMouse * 7.2) * uPulse;
-          y += pulse * (0.09 - layerRatio * 0.04);
-
-          gl_Position = vec4(x, y, 0.0, 1.0);
-          gl_PointSize = 1.1 + pulse * 2.2;
-          vLayer = layer;
-          vPulse = pulse;
-        }
-      `;
-
-      const fragmentSource = `
-        precision mediump float;
-        uniform float uLayers;
-        varying float vLayer;
-        varying float vPulse;
-
-        void main() {
-          float layerRatio = uLayers > 1.0 ? vLayer / (uLayers - 1.0) : 0.0;
-          float alpha = 0.24 - layerRatio * 0.11 + vPulse * 0.16;
-          alpha = clamp(alpha, 0.05, 0.48);
-          gl_FragColor = vec4(1.0, 1.0, 1.0, alpha);
-        }
-      `;
-
-      function compileShader(type, source) {
-        const shader = gl.createShader(type);
-        if (!shader) {
-          throw new Error("Failed to create shader");
-        }
-
-        gl.shaderSource(shader, source);
-        gl.compileShader(shader);
-        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-          const info = gl.getShaderInfoLog(shader) || "Unknown shader compile error";
-          gl.deleteShader(shader);
-          throw new Error(info);
-        }
-
-        return shader;
-      }
-
-      function createProgram(vs, fs) {
-        const program = gl.createProgram();
-        if (!program) {
-          throw new Error("Failed to create WebGL program");
-        }
-
-        gl.attachShader(program, vs);
-        gl.attachShader(program, fs);
-        gl.linkProgram(program);
-        if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-          const info = gl.getProgramInfoLog(program) || "Unknown program link error";
-          gl.deleteProgram(program);
-          throw new Error(info);
-        }
-
-        return program;
-      }
-
-      let program;
-      let aDataLoc;
-      let uTimeLoc;
-      let uCountLoc;
-      let uLayersLoc;
-      let uMouseLoc;
-      let uPulseLoc;
-
-      try {
-        const vertexShader = compileShader(gl.VERTEX_SHADER, vertexSource);
-        const fragmentShader = compileShader(gl.FRAGMENT_SHADER, fragmentSource);
-        program = createProgram(vertexShader, fragmentShader);
-
-        gl.deleteShader(vertexShader);
-        gl.deleteShader(fragmentShader);
-
-        aDataLoc = gl.getAttribLocation(program, "aData");
-        uTimeLoc = gl.getUniformLocation(program, "uTime");
-        uCountLoc = gl.getUniformLocation(program, "uCount");
-        uLayersLoc = gl.getUniformLocation(program, "uLayers");
-        uMouseLoc = gl.getUniformLocation(program, "uMouse");
-        uPulseLoc = gl.getUniformLocation(program, "uPulse");
-      } catch (_error) {
-        resizeWebGL();
-        paintStaticBackground();
-        return;
-      }
-
-      const pointCount = 280;
-      const layerCount = 5;
-      const data = new Float32Array(pointCount * layerCount * 2);
-
-      for (let layer = 0; layer < layerCount; layer += 1) {
-        for (let i = 0; i < pointCount; i += 1) {
-          const base = (layer * pointCount + i) * 2;
-          data[base] = i;
-          data[base + 1] = layer;
-        }
-      }
-
-      const buffer = gl.createBuffer();
-      if (!buffer) {
-        resizeWebGL();
-        paintStaticBackground();
-        return;
-      }
-
-      gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-      gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
-
-      window.addEventListener("resize", resizeWebGL);
-      resizeWebGL();
-
       const pointer = {
         x: 0.0,
         y: 0.0,
@@ -655,7 +496,7 @@
 
       function isNearCard(clientX, clientY) {
         if (!mainPanel) {
-          return false;
+          return true;
         }
 
         const rect = mainPanel.getBoundingClientRect();
@@ -702,37 +543,264 @@
         pointer.targetPulse = 0.0;
       });
 
-      gl.useProgram(program);
-      gl.enableVertexAttribArray(aDataLoc);
-      gl.vertexAttribPointer(aDataLoc, 2, gl.FLOAT, false, 0, 0);
-      gl.enable(gl.BLEND);
-      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      if (!("gpu" in navigator)) {
+        run2DFallback();
+        return;
+      }
+
+      let adapter;
+      try {
+        adapter = await navigator.gpu.requestAdapter();
+      } catch (_error) {
+        run2DFallback();
+        return;
+      }
+      if (!adapter) {
+        run2DFallback();
+        return;
+      }
+
+      let device;
+      try {
+        device = await adapter.requestDevice();
+      } catch (_error) {
+        run2DFallback();
+        return;
+      }
+
+      const context = canvas.getContext("webgpu");
+      if (!context) {
+        run2DFallback();
+        return;
+      }
+
+      const format = navigator.gpu.getPreferredCanvasFormat();
+
+      function configureWebGPUCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(window.innerWidth * dpr);
+        canvas.height = Math.floor(window.innerHeight * dpr);
+        canvas.style.width = `${window.innerWidth}px`;
+        canvas.style.height = `${window.innerHeight}px`;
+        context.configure({
+          device,
+          format,
+          alphaMode: "opaque"
+        });
+      }
+
+      configureWebGPUCanvas();
+      window.addEventListener("resize", configureWebGPUCanvas);
+
+      const pointCount = 280;
+      const layerCount = 5;
+      const data = new Float32Array(pointCount * layerCount * 2);
+
+      for (let layer = 0; layer < layerCount; layer += 1) {
+        for (let i = 0; i < pointCount; i += 1) {
+          const base = (layer * pointCount + i) * 2;
+          data[base] = i;
+          data[base + 1] = layer;
+        }
+      }
+
+      const vertexBuffer = device.createBuffer({
+        size: data.byteLength,
+        usage: GPUBufferUsage.VERTEX | GPUBufferUsage.COPY_DST,
+        mappedAtCreation: true
+      });
+      new Float32Array(vertexBuffer.getMappedRange()).set(data);
+      vertexBuffer.unmap();
+
+      const uniformBuffer = device.createBuffer({
+        size: 32,
+        usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST
+      });
+      const uniforms = new Float32Array(8);
+
+      const shaderModule = device.createShaderModule({
+        code: `
+          struct Uniforms {
+            time: f32,
+            count: f32,
+            layers: f32,
+            pulse: f32,
+            mouse: vec2<f32>,
+            _pad: vec2<f32>,
+          };
+
+          @group(0) @binding(0) var<uniform> u: Uniforms;
+
+          struct VertexInput {
+            @location(0) data: vec2<f32>,
+          };
+
+          struct VertexOutput {
+            @builtin(position) position: vec4<f32>,
+            @location(0) layer: f32,
+            @location(1) pulse: f32,
+          };
+
+          @vertex
+          fn vsMain(input: VertexInput) -> VertexOutput {
+            let idx = input.data.x;
+            let layer = input.data.y;
+
+            let x = -1.0 + 2.0 * idx / (u.count - 1.0);
+            let layerRatio = select(0.0, layer / (u.layers - 1.0), u.layers > 1.0);
+
+            let base = -0.3 + layerRatio * 0.55;
+            let waveA = sin(idx * 0.045 + u.time * (0.38 + layer * 0.05)) * 0.085;
+            let waveB = cos(idx * 0.022 - u.time * (0.52 - layer * 0.03)) * 0.05;
+            var y = base + waveA + waveB;
+
+            let distToMouse = distance(vec2<f32>(x, y), u.mouse);
+            let pulse = exp(-distToMouse * 7.2) * u.pulse;
+            y = y + pulse * (0.09 - layerRatio * 0.04);
+
+            var out: VertexOutput;
+            out.position = vec4<f32>(x, y, 0.0, 1.0);
+            out.layer = layer;
+            out.pulse = pulse;
+            return out;
+          }
+
+          @fragment
+          fn fsMain(input: VertexOutput) -> @location(0) vec4<f32> {
+            let layerRatio = select(0.0, input.layer / (u.layers - 1.0), u.layers > 1.0);
+            var alpha = 0.24 - layerRatio * 0.11 + input.pulse * 0.16;
+            alpha = clamp(alpha, 0.05, 0.48);
+            return vec4<f32>(1.0, 1.0, 1.0, alpha);
+          }
+        `
+      });
+
+      const bindGroupLayout = device.createBindGroupLayout({
+        entries: [{
+          binding: 0,
+          visibility: GPUShaderStage.VERTEX | GPUShaderStage.FRAGMENT,
+          buffer: { type: "uniform" }
+        }]
+      });
+      const pipelineLayout = device.createPipelineLayout({
+        bindGroupLayouts: [bindGroupLayout]
+      });
+
+      const bindGroup = device.createBindGroup({
+        layout: bindGroupLayout,
+        entries: [{
+          binding: 0,
+          resource: { buffer: uniformBuffer }
+        }]
+      });
+
+      const vertexBufferLayout = {
+        arrayStride: 8,
+        attributes: [{
+          shaderLocation: 0,
+          offset: 0,
+          format: "float32x2"
+        }]
+      };
+
+      const blend = {
+        color: {
+          srcFactor: "src-alpha",
+          dstFactor: "one-minus-src-alpha",
+          operation: "add"
+        },
+        alpha: {
+          srcFactor: "one",
+          dstFactor: "one-minus-src-alpha",
+          operation: "add"
+        }
+      };
+
+      const linePipeline = device.createRenderPipeline({
+        layout: pipelineLayout,
+        vertex: {
+          module: shaderModule,
+          entryPoint: "vsMain",
+          buffers: [vertexBufferLayout]
+        },
+        fragment: {
+          module: shaderModule,
+          entryPoint: "fsMain",
+          targets: [{ format, blend }]
+        },
+        primitive: {
+          topology: "line-strip"
+        }
+      });
+
+      const pointPipeline = device.createRenderPipeline({
+        layout: pipelineLayout,
+        vertex: {
+          module: shaderModule,
+          entryPoint: "vsMain",
+          buffers: [vertexBufferLayout]
+        },
+        fragment: {
+          module: shaderModule,
+          entryPoint: "fsMain",
+          targets: [{ format, blend }]
+        },
+        primitive: {
+          topology: "point-list"
+        }
+      });
 
       function render(time) {
-        gl.clearColor(0.066, 0.066, 0.066, 1.0);
-        gl.clear(gl.COLOR_BUFFER_BIT);
-
         pointer.x += (pointer.targetX - pointer.x) * 0.06;
         pointer.y += (pointer.targetY - pointer.y) * 0.06;
         pointer.pulse += (pointer.targetPulse - pointer.pulse) * 0.07;
         pointer.targetPulse *= 0.985;
 
-        gl.uniform1f(uTimeLoc, time * 0.001);
-        gl.uniform1f(uCountLoc, pointCount);
-        gl.uniform1f(uLayersLoc, layerCount);
-        if (uMouseLoc !== null) {
-          gl.uniform2f(uMouseLoc, pointer.x, pointer.y);
-        }
-        if (uPulseLoc !== null) {
-          gl.uniform1f(uPulseLoc, pointer.pulse);
+        uniforms[0] = time * 0.001;
+        uniforms[1] = pointCount;
+        uniforms[2] = layerCount;
+        uniforms[3] = pointer.pulse;
+        uniforms[4] = pointer.x;
+        uniforms[5] = pointer.y;
+        uniforms[6] = 0;
+        uniforms[7] = 0;
+        device.queue.writeBuffer(uniformBuffer, 0, uniforms);
+
+        let view;
+        try {
+          view = context.getCurrentTexture().createView();
+        } catch (_error) {
+          configureWebGPUCanvas();
+          view = context.getCurrentTexture().createView();
         }
 
+        const encoder = device.createCommandEncoder();
+        const pass = encoder.beginRenderPass({
+          colorAttachments: [{
+            view,
+            clearValue: { r: 0.066, g: 0.066, b: 0.066, a: 1.0 },
+            loadOp: "clear",
+            storeOp: "store"
+          }]
+        });
+
+        pass.setVertexBuffer(0, vertexBuffer);
+        pass.setBindGroup(0, bindGroup);
+
+        pass.setPipeline(linePipeline);
         for (let layer = 0; layer < layerCount; layer += 1) {
-          gl.drawArrays(gl.LINE_STRIP, layer * pointCount, pointCount);
-          if (pointer.pulse > 0.03) {
-            gl.drawArrays(gl.POINTS, layer * pointCount, pointCount);
+          pass.draw(pointCount, 1, layer * pointCount, 0);
+        }
+
+        if (pointer.pulse > 0.03) {
+          pass.setPipeline(pointPipeline);
+          for (let layer = 0; layer < layerCount; layer += 1) {
+            pass.draw(pointCount, 1, layer * pointCount, 0);
           }
         }
+
+        pass.end();
+        device.queue.submit([encoder.finish()]);
 
         if (!prefersReducedMotion) {
           window.requestAnimationFrame(render);
