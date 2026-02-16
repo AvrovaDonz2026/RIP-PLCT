@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PLCT.RIP</title>
+  <meta name="description" content="PLCT.RIP：献给曾在 PLCT 实验室并肩作战的人。">
+  <meta property="og:title" content="PLCT.RIP">
+  <meta property="og:description" content="实验室散场了，但我们还在开源世界里继续提交。">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+SC:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #101010;
+      --fg: #f5f5f5;
+      --muted: #b5b5b5;
+      --panel: rgba(18, 18, 18, 0.9);
+      --border: rgba(255, 255, 255, 0.88);
+      --button: rgba(255, 255, 255, 0.06);
+      --button-hover-bg: #f7f7f7;
+      --button-hover-fg: #101010;
+      --shadow: rgba(0, 0, 0, 0.7);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100%;
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: "JetBrains Mono", "Noto Sans SC", monospace;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      width: 100vw;
+      height: 100vh;
+      display: block;
+      background: #111;
+    }
+
+    .grain {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.05), transparent 35%),
+        radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.035), transparent 30%);
+      mix-blend-mode: screen;
+      opacity: 0.6;
+    }
+
+    .grain::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.03) 0,
+        rgba(255, 255, 255, 0.03) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      opacity: 0.2;
+    }
+
+    .shell {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      padding: 8vh 16px 36px;
+      display: grid;
+      place-items: start center;
+    }
+
+    main {
+      width: min(94vw, 720px);
+      margin: 0 auto;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: var(--panel);
+      text-align: left;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 0 26px 2px var(--shadow);
+      backdrop-filter: blur(2px);
+    }
+
+    .intro {
+      text-align: center;
+    }
+
+    .kicker {
+      color: #c9c9c9;
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.7rem;
+      display: inline-block;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      padding: 0.3rem 0.72rem;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    h1 {
+      margin: 0;
+      color: #fff;
+      font-size: clamp(2rem, 8vw, 3.1rem);
+      line-height: 1.05;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .subtitle {
+      color: #cdcdcd;
+      font-size: clamp(0.95rem, 2.8vw, 1.1rem);
+      margin: 1rem 0;
+      line-height: 1.8;
+    }
+
+    .subtitle span {
+      color: #9d9d9d;
+      font-size: 0.95em;
+    }
+
+    .body-copy {
+      margin: 0;
+      color: #f0f0f0;
+      line-height: 1.9;
+      font-size: 0.97rem;
+    }
+
+    .body-copy code {
+      font-family: inherit;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 0.06em 0.35em;
+    }
+
+    .section {
+      margin-top: 1.6rem;
+      padding-top: 1.3rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .section h2 {
+      margin: 0 0 0.9rem;
+      color: #e2e2e2;
+      font-size: 0.93rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .memory-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 0.7rem;
+    }
+
+    .memory-list li {
+      padding: 0.72rem 0.82rem;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.025);
+      line-height: 1.72;
+      color: #d7d7d7;
+      font-size: 0.93rem;
+    }
+
+    .memory-list strong {
+      display: block;
+      color: #fff;
+      margin-bottom: 0.16rem;
+      font-size: 0.95rem;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.7rem;
+    }
+
+    .timeline-item {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 6px;
+      padding: 0.72rem 0.82rem;
+      background: rgba(255, 255, 255, 0.025);
+      line-height: 1.72;
+      color: #d7d7d7;
+      font-size: 0.92rem;
+    }
+
+    .stamp {
+      display: inline-block;
+      margin-bottom: 0.2rem;
+      color: #f7f7f7;
+      letter-spacing: 0.08em;
+      font-size: 0.83rem;
+      font-weight: 700;
+    }
+
+    .quote-block {
+      margin: 0;
+      border-left: 2px solid rgba(255, 255, 255, 0.5);
+      padding-left: 0.9rem;
+      color: #e6e6e6;
+      font-size: 0.97rem;
+      line-height: 1.88;
+    }
+
+    .closing {
+      margin: 0.9rem 0 0;
+      color: #ababab;
+      font-size: 0.92rem;
+      line-height: 1.8;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 1rem;
+    }
+
+    .cta {
+      display: inline-block;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.05em;
+      border: 1.5px solid #fff;
+      border-radius: 5px;
+      padding: 0.68rem 1.35rem;
+      background: var(--button);
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cta:hover,
+    .cta:focus-visible {
+      background: var(--button-hover-bg);
+      color: var(--button-hover-fg);
+      border-color: #fff;
+      box-shadow: 0 3px 12px rgba(255, 255, 255, 0.2);
+      outline: none;
+    }
+
+    .ghost-link {
+      text-decoration: none;
+      color: #9b9b9b;
+      font-size: 0.88rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+      padding-bottom: 2px;
+      transition: color 0.2s ease, border-color 0.2s ease;
+      margin-top: 1rem;
+      display: inline-block;
+      text-align: center;
+      width: 100%;
+    }
+
+    .ghost-link:hover,
+    .ghost-link:focus-visible {
+      color: #e0e0e0;
+      border-color: rgba(255, 255, 255, 0.6);
+      outline: none;
+    }
+
+    footer {
+      margin-top: 1.9rem;
+      color: #7d7d7d;
+      opacity: 0.78;
+      font-size: 0.88rem;
+      line-height: 1.7;
+      letter-spacing: 0.02em;
+      text-align: center;
+    }
+
+    @media (max-width: 720px) {
+      .shell {
+        padding-top: 5.5vh;
+      }
+
+      main {
+        width: min(96vw, 720px);
+        padding: 1.55rem 1rem;
+      }
+
+      .timeline {
+        grid-template-columns: 1fr;
+      }
+
+      .actions {
+        flex-direction: column;
+      }
+
+      .cta {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="shell">
+    <main>
+      <div class="intro">
+        <div class="kicker">ARCHIVE OF YOUTH</div>
+        <h1>PLCT.RIP</h1>
+
+        <div class="subtitle">
+          实验室散场了。<br>
+          <span>但我们的提交记录还在继续增长。</span>
+        </div>
+
+        <p class="body-copy">
+          我曾在 PLCT 实习，那是我们青春最密集的一段时间。<br>
+          在这里，我们把理想写进 RISC-V、编译器、工具链和开源社区。<br>
+          <code>plct.rip</code> 不是悼词，而是归档入口。
+        </p>
+      </div>
+
+      <section class="section" aria-label="纪念片段">
+        <h2>Memories We Keep</h2>
+        <ul class="memory-list">
+          <li>
+            <strong>第一次把工具链完整跑通</strong>
+            从一串红色报错，到最后一个绿色通过，我们学会了和复杂系统打交道。
+          </li>
+          <li>
+            <strong>第一次在 Review 里被“拷打”</strong>
+            不是否定，而是把工程标准刻进肌肉记忆的开始。
+          </li>
+          <li>
+            <strong>第一次在社区里被看见</strong>
+            一个小小 commit 被合并，等于你在开源世界留下了可追溯的坐标。
+          </li>
+          <li>
+            <strong>那些深夜并肩的时刻</strong>
+            终端窗口、讨论串、临时补丁和凌晨的空气，一起构成了青春的纹理。
+          </li>
+        </ul>
+      </section>
+
+      <section class="section" aria-label="共同时间线">
+        <h2>Shared Timeline</h2>
+        <div class="timeline">
+          <article class="timeline-item">
+            <span class="stamp">DAY 01</span>
+            面对陌生名词和陌生代码，我们从“看不懂”开始向前。
+          </article>
+          <article class="timeline-item">
+            <span class="stamp">WEEK 03</span>
+            开始理解编译流程、调试路径、版本协作和工程边界。
+          </article>
+          <article class="timeline-item">
+            <span class="stamp">MONTH 02</span>
+            第一次独立修掉真实问题，开始拥有“我能把事情做成”的底气。
+          </article>
+          <article class="timeline-item">
+            <span class="stamp">LATER</span>
+            人散在不同城市和团队，但方法论与精神仍在继续传播。
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-label="纪念留言">
+        <h2>For The Builders</h2>
+        <blockquote class="quote-block">
+          我们纪念的不是一个组织名称，而是那段共同成长的密度。<br>
+          当年在 PLCT 学到的严谨、协作和开源精神，会继续活在我们今天写下的每一行代码里。
+        </blockquote>
+        <p class="closing">
+          如果你也曾在这里实习、学习或并肩作战，这一页就是给你的。<br>
+          不用回到过去，只要继续构建，记忆就不会消失。
+        </p>
+      </section>
+
+      <div class="actions">
+        <a class="cta" href="./plctlab.github.io/" rel="noopener">VIEW LOCAL CLONE</a>
+      </div>
+
+      <a class="ghost-link" href="./plctlab.github.io/" rel="noopener">source: https://github.com/plctlab/plctlab.github.io</a>
+
+      <footer>
+        &copy; <span id="year"></span> PLCT.RIP. In memory of the lab, in honor of the builders.<br>
+        做过的项目会老去，做项目的人不会。
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById("bg-canvas");
+      const mainPanel = document.querySelector("main");
+      const yearNode = document.getElementById("year");
+      if (yearNode) {
+        yearNode.textContent = String(new Date().getFullYear());
+      }
+
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const gl = canvas.getContext("webgl", { antialias: true, alpha: false });
+
+      function paintStaticBackground() {
+        if (!gl) {
+          return;
+        }
+
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.clearColor(0.066, 0.066, 0.066, 1.0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+      }
+
+      function resizeCanvas2D(ctx) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(window.innerWidth * dpr);
+        canvas.height = Math.floor(window.innerHeight * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function run2DFallback() {
+        const ctx = canvas.getContext("2d");
+        if (!ctx) {
+          return;
+        }
+
+        resizeCanvas2D(ctx);
+        window.addEventListener("resize", () => resizeCanvas2D(ctx));
+
+        const lineCount = 4;
+        const pointCount = 240;
+
+        function draw(time) {
+          ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+          ctx.fillStyle = "#111";
+          ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
+
+          for (let layer = 0; layer < lineCount; layer += 1) {
+            const layerRatio = lineCount > 1 ? layer / (lineCount - 1) : 0;
+            const baseline = window.innerHeight * (0.36 + layerRatio * 0.26);
+            ctx.strokeStyle = `rgba(255,255,255,${0.17 - layer * 0.02})`;
+            ctx.lineWidth = 1.25;
+            ctx.beginPath();
+
+            for (let i = 0; i < pointCount; i += 1) {
+              const x = (i / (pointCount - 1)) * window.innerWidth;
+              const y = baseline
+                + Math.sin(i * 0.075 + time * 0.00085 + layer * 0.7) * 22
+                + Math.cos(i * 0.043 - time * 0.00068 - layer * 0.5) * 14;
+
+              if (i === 0) {
+                ctx.moveTo(x, y);
+              } else {
+                ctx.lineTo(x, y);
+              }
+            }
+
+            ctx.stroke();
+          }
+
+          if (!prefersReducedMotion) {
+            window.requestAnimationFrame(draw);
+          }
+        }
+
+        draw(performance.now());
+      }
+
+      if (!gl) {
+        run2DFallback();
+        return;
+      }
+
+      function resizeWebGL() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(window.innerWidth * dpr);
+        canvas.height = Math.floor(window.innerHeight * dpr);
+        canvas.style.width = `${window.innerWidth}px`;
+        canvas.style.height = `${window.innerHeight}px`;
+        gl.viewport(0, 0, canvas.width, canvas.height);
+      }
+
+      const vertexSource = `
+        attribute vec2 aData;
+        uniform float uTime;
+        uniform float uCount;
+        uniform float uLayers;
+        uniform vec2 uMouse;
+        uniform float uPulse;
+        varying float vLayer;
+        varying float vPulse;
+
+        void main() {
+          float idx = aData.x;
+          float layer = aData.y;
+
+          float x = -1.0 + 2.0 * idx / (uCount - 1.0);
+          float layerRatio = uLayers > 1.0 ? layer / (uLayers - 1.0) : 0.0;
+
+          float base = -0.3 + layerRatio * 0.55;
+          float waveA = sin(idx * 0.045 + uTime * (0.38 + layer * 0.05)) * 0.085;
+          float waveB = cos(idx * 0.022 - uTime * (0.52 - layer * 0.03)) * 0.05;
+          float y = base + waveA + waveB;
+
+          float distToMouse = distance(vec2(x, y), uMouse);
+          float pulse = exp(-distToMouse * 7.2) * uPulse;
+          y += pulse * (0.09 - layerRatio * 0.04);
+
+          gl_Position = vec4(x, y, 0.0, 1.0);
+          gl_PointSize = 1.1 + pulse * 2.2;
+          vLayer = layer;
+          vPulse = pulse;
+        }
+      `;
+
+      const fragmentSource = `
+        precision mediump float;
+        uniform float uLayers;
+        varying float vLayer;
+        varying float vPulse;
+
+        void main() {
+          float layerRatio = uLayers > 1.0 ? vLayer / (uLayers - 1.0) : 0.0;
+          float alpha = 0.24 - layerRatio * 0.11 + vPulse * 0.16;
+          alpha = clamp(alpha, 0.05, 0.48);
+          gl_FragColor = vec4(1.0, 1.0, 1.0, alpha);
+        }
+      `;
+
+      function compileShader(type, source) {
+        const shader = gl.createShader(type);
+        if (!shader) {
+          throw new Error("Failed to create shader");
+        }
+
+        gl.shaderSource(shader, source);
+        gl.compileShader(shader);
+        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+          const info = gl.getShaderInfoLog(shader) || "Unknown shader compile error";
+          gl.deleteShader(shader);
+          throw new Error(info);
+        }
+
+        return shader;
+      }
+
+      function createProgram(vs, fs) {
+        const program = gl.createProgram();
+        if (!program) {
+          throw new Error("Failed to create WebGL program");
+        }
+
+        gl.attachShader(program, vs);
+        gl.attachShader(program, fs);
+        gl.linkProgram(program);
+        if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+          const info = gl.getProgramInfoLog(program) || "Unknown program link error";
+          gl.deleteProgram(program);
+          throw new Error(info);
+        }
+
+        return program;
+      }
+
+      let program;
+      let aDataLoc;
+      let uTimeLoc;
+      let uCountLoc;
+      let uLayersLoc;
+      let uMouseLoc;
+      let uPulseLoc;
+
+      try {
+        const vertexShader = compileShader(gl.VERTEX_SHADER, vertexSource);
+        const fragmentShader = compileShader(gl.FRAGMENT_SHADER, fragmentSource);
+        program = createProgram(vertexShader, fragmentShader);
+
+        gl.deleteShader(vertexShader);
+        gl.deleteShader(fragmentShader);
+
+        aDataLoc = gl.getAttribLocation(program, "aData");
+        uTimeLoc = gl.getUniformLocation(program, "uTime");
+        uCountLoc = gl.getUniformLocation(program, "uCount");
+        uLayersLoc = gl.getUniformLocation(program, "uLayers");
+        uMouseLoc = gl.getUniformLocation(program, "uMouse");
+        uPulseLoc = gl.getUniformLocation(program, "uPulse");
+      } catch (_error) {
+        resizeWebGL();
+        paintStaticBackground();
+        return;
+      }
+
+      const pointCount = 280;
+      const layerCount = 5;
+      const data = new Float32Array(pointCount * layerCount * 2);
+
+      for (let layer = 0; layer < layerCount; layer += 1) {
+        for (let i = 0; i < pointCount; i += 1) {
+          const base = (layer * pointCount + i) * 2;
+          data[base] = i;
+          data[base + 1] = layer;
+        }
+      }
+
+      const buffer = gl.createBuffer();
+      if (!buffer) {
+        resizeWebGL();
+        paintStaticBackground();
+        return;
+      }
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+      gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+
+      window.addEventListener("resize", resizeWebGL);
+      resizeWebGL();
+
+      const pointer = {
+        x: 0.0,
+        y: 0.0,
+        targetX: 0.0,
+        targetY: 0.0,
+        pulse: 0.0,
+        targetPulse: 0.0
+      };
+
+      function isNearCard(clientX, clientY) {
+        if (!mainPanel) {
+          return false;
+        }
+
+        const rect = mainPanel.getBoundingClientRect();
+        const pad = 40;
+        return clientX >= rect.left - pad
+          && clientX <= rect.right + pad
+          && clientY >= rect.top - pad
+          && clientY <= rect.bottom + pad;
+      }
+
+      function updatePointer(clientX, clientY) {
+        if (!isNearCard(clientX, clientY)) {
+          pointer.targetPulse = 0.0;
+          return;
+        }
+
+        const nx = (clientX / Math.max(window.innerWidth, 1)) * 2 - 1;
+        const ny = 1 - (clientY / Math.max(window.innerHeight, 1)) * 2;
+        pointer.targetX = Math.max(-1.2, Math.min(1.2, nx));
+        pointer.targetY = Math.max(-1.2, Math.min(1.2, ny));
+        pointer.targetPulse = 0.55;
+      }
+
+      const interactiveTarget = mainPanel || canvas;
+      interactiveTarget.addEventListener("pointermove", (event) => {
+        updatePointer(event.clientX, event.clientY);
+      });
+      interactiveTarget.addEventListener("pointerdown", (event) => {
+        updatePointer(event.clientX, event.clientY);
+      });
+      interactiveTarget.addEventListener("pointerleave", () => {
+        pointer.targetPulse = 0.0;
+      });
+      interactiveTarget.addEventListener("touchmove", (event) => {
+        if (event.touches && event.touches.length > 0) {
+          const touch = event.touches[0];
+          updatePointer(touch.clientX, touch.clientY);
+        }
+      }, { passive: true });
+      interactiveTarget.addEventListener("touchend", () => {
+        pointer.targetPulse = 0.0;
+      }, { passive: true });
+      window.addEventListener("blur", () => {
+        pointer.targetPulse = 0.0;
+      });
+
+      gl.useProgram(program);
+      gl.enableVertexAttribArray(aDataLoc);
+      gl.vertexAttribPointer(aDataLoc, 2, gl.FLOAT, false, 0, 0);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+
+      function render(time) {
+        gl.clearColor(0.066, 0.066, 0.066, 1.0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+
+        pointer.x += (pointer.targetX - pointer.x) * 0.06;
+        pointer.y += (pointer.targetY - pointer.y) * 0.06;
+        pointer.pulse += (pointer.targetPulse - pointer.pulse) * 0.07;
+        pointer.targetPulse *= 0.985;
+
+        gl.uniform1f(uTimeLoc, time * 0.001);
+        gl.uniform1f(uCountLoc, pointCount);
+        gl.uniform1f(uLayersLoc, layerCount);
+        if (uMouseLoc !== null) {
+          gl.uniform2f(uMouseLoc, pointer.x, pointer.y);
+        }
+        if (uPulseLoc !== null) {
+          gl.uniform1f(uPulseLoc, pointer.pulse);
+        }
+
+        for (let layer = 0; layer < layerCount; layer += 1) {
+          gl.drawArrays(gl.LINE_STRIP, layer * pointCount, pointCount);
+          if (pointer.pulse > 0.03) {
+            gl.drawArrays(gl.POINTS, layer * pointCount, pointCount);
+          }
+        }
+
+        if (!prefersReducedMotion) {
+          window.requestAnimationFrame(render);
+        }
+      }
+
+      render(performance.now());
+    })();
+  </script>
+</body>
+</html>
